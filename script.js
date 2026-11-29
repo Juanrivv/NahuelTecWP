@@ -49,7 +49,7 @@
   }
 
   // Fondo del hero: las imágenes pasan solas (cambiá SEGUNDOS para ajustar el tiempo)
-  const SEGUNDOS = 2.5;
+  const SEGUNDOS = 3.5;
   const bgs = [...document.querySelectorAll('.hero .bg')], bar = $('#progress');
   if (bgs.length) {
     const reduce = reduceMotion;
