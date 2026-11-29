@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nombre de tu empresa · Soluciones técnicas</title>
+<meta name="description" content="EDITAR: descripción breve de tu empresa para Google.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,500;100,700;110,800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ========== HEADER ========== -->
+<header class="header">
+  <nav class="nav" aria-label="Principal">
+    <a href="sobrenosotros.html">Sobre nosotros</a>
+  </nav>
+  <!-- LOGO CENTRADO: guardá tu archivo como "logo.png" junto a este index.html. Al hacer clic vuelve al inicio.
+       Se ve siempre con sus colores originales. Para cambiar el tamaño: ".logo img{height:50px}" en styles.css. -->
+  <a class="logo" href="index.html" aria-label="Volver al inicio"><img src="img/logo.png" alt="Nombre de tu empresa" width="180" height="52"></a>
+  <a class="btn-contact" href="#contacto">Contacto</a>
+</header>
+
+<main>
+<!-- ========== PANTALLA PRINCIPAL ========== -->
+<section class="hero" id="inicio">
+  <!-- 👉 IMÁGENES DE FONDO QUE PASAN SOLAS (1920×1080, JPG/WebP, mejor si son oscuras o con contraste).
+       Poné tus fotos en la carpeta img/ con estos nombres. Para agregar más, copiá una línea <img class="bg">
+       (el script las detecta solo). Para quitar, borrá la línea. -->
+  <div class="bgs" aria-hidden="true">
+    <img class="bg is-active" src="img/Bodyjardin1.png" alt="">
+    <img class="bg" src="img/Bodyjardin.png" alt="">
+    <img class="bg" src="img/hero-3.jpg" alt="">
+  </div>
+
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <!-- ✏️ EDITAR: titular, bajada y botones -->
+      <h1 data-split>EDITAR: Soluciones técnicas que funcionan.</h1>
+      <p>EDITAR: una o dos líneas que expliquen qué resolvés y para quién.</p>
+      <div class="actions">
+        <a class="btn" href="#contacto">Pedir presupuesto</a>
+      </div>
+    </div>
+
+    <!-- ✏️ EDITAR: panel de capacidades (4 filas: nombre + dato breve). Borralo entero si no lo querés. -->
+    <aside class="panel" aria-label="Capacidades">
+      <h2>Lo que hacemos</h2>
+      <ul>
+        <li><span>Capacidad 1</span><b>EDITAR dato</b></li>
+        <li><span>Capacidad 2</span><b>EDITAR dato</b></li>
+        <li><span>Capacidad 3</span><b>EDITAR dato</b></li>
+        <li><span>Capacidad 4</span><b>EDITAR dato</b></li>
+      </ul>
+      <a href="#servicios">Ver servicios</a>
+    </aside>
+  </div>
+
+  <div class="progress" id="progress" aria-hidden="true"></div>
+</section>
+
+<!-- ========== SERVICIOS ========== -->
+<section class="services" id="servicios">
+  <div class="wrap">
+    <h2 class="svc-head">Nuestros servicios</h2>
+    <!-- ✏️ EDITAR: nombre y descripción de cada servicio. Podés cambiar el ícono (el <svg>) o borrarlo.
+         👉 IMAGEN que aparece al pasar el mouse por cada columna: img/servicio-1.jpg … servicio-4.jpg
+            (vertical, mínimo 900×1400; se recorta para llenar la columna). Si no hay imagen, se ve un fondo gris oscuro. -->
+    <div class="svc-grid">
+      <a class="svc" href="#contacto">
+        <span class="svc-bg"><img src="img/servicio-1.jpg" alt="" loading="lazy"></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>
+        <h3>Servicio 1</h3><p>EDITAR: descripción breve.</p>
+      </a>
+      <a class="svc" href="#contacto">
+        <span class="svc-bg"><img src="img/servicio-2.jpg" alt="" loading="lazy"></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h16v10H3zM19 11h2v4h-2M11 10l-2 4h3l-1 3"/></svg>
+        <h3>Servicio 2</h3><p>EDITAR: descripción breve.</p>
+      </a>
+      <a class="svc" href="#contacto">
+        <span class="svc-bg"><img src="img/servicio-3.jpg" alt="" loading="lazy"></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16l-2 9H6zM12 6v9M7 10.5h10M9 20h6M12 15v5"/></svg>
+        <h3>Servicio 3</h3><p>EDITAR: descripción breve.</p>
+      </a>
+      <a class="svc" href="#contacto">
+        <span class="svc-bg"><img src="img/servicio-4.jpg" alt="" loading="lazy"></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 11V3M12 11l6.5 4M12 11l-6.5 4M12 11v10M9 21h6"/></svg>
+        <h3>Servicio 4</h3><p>EDITAR: descripción breve.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== AVANCE DE "SOBRE NOSOTROS" ========== -->
+<section class="band">
+  <div class="wrap">
+    <p>EDITAR: una frase que resuma quiénes son.</p>
+  </div>
+</section>
+
+<!-- ========== CONTACTO ========== -->
+<section class="contact" id="contacto">
+  <div class="wrap contact-grid">
+    <div>
+      <h2>Contacto</h2>
+      <!-- ✏️ EDITAR: tus datos reales -->
+      <p>EDITAR: Calle 000, Ciudad</p>
+      <p>EDITAR: +54 000 000-0000</p>
+      <p><a id="mail" href="mailto:contacto@tuempresa.com">contacto@tuempresa.com</a></p>
+    </div>
+    <form id="form" class="form">
+      <label>Nombre <input name="nombre" required autocomplete="name"></label>
+      <label>Email <input name="email" type="email" required autocomplete="email"></label>
+      <label>Mensaje <textarea name="mensaje" rows="4" required></textarea></label>
+      <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn" type="submit">Enviar consulta</button>
+      <p class="form-status" id="form-status" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<!-- ========== DÓNDE ESTAMOS (globo) ========== -->
+<!-- ✏️ EDITAR: el título y el texto de la etiqueta (<span>) del pin.
+     Para cambiar el lugar marcado, editá LAT y LON al principio del bloque "Globo" en script.js. -->
+<section class="where" aria-labelledby="where-title">
+  <div class="wrap">
+    <h2 id="where-title">Dónde estamos</h2>
+    <div class="globe" id="globe" role="img" aria-label="Globo terráqueo con la ubicación de la empresa en Berazategui, Buenos Aires, Argentina">
+      <canvas id="globe-canvas"></canvas>
+      <div class="pin" id="pin"><i></i><span><b>Berazategui</b><small>Buenos Aires, Argentina</small></span></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <span>© <span class="year"></span> Nombre de tu empresa</span>
+
+    <!-- ===== REDES SOCIALES (footer) ===== -->
+    <nav class="social" aria-label="Redes sociales">
+      <!-- INSTAGRAM: ya está cargado -->
+      <a href="https://www.instagram.com/nahueltecsoluciones/" target="_blank" rel="noopener" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" class="dot"/></svg>
+      </a>
+      <!-- 👉 WHATSAPP: PONÉ TU NÚMERO ACÁ. Formato internacional, sin + ni espacios ni guiones.
+           Argentina: 549 + código de área sin 0 + número sin el 15. Ejemplo: https://wa.me/5491155551234
+           Al tocarlo se abre WhatsApp con tu número, listo para escribirte o guardarlo en contactos. -->
+      <a href="https://wa.me/5490000000000" target="_blank" rel="noopener" aria-label="WhatsApp">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5A8 8 0 0 1 8.1 18.5L4 20l1.5-4A8 8 0 1 1 20 11.5z"/><path d="M9.2 8.8c-.2 2.2 2.6 5.2 5.2 5.4l1-1.3-1.8-.9-.8.7c-.9-.4-1.7-1.2-2.1-2.1l.7-.8-.9-1.8z"/></svg>
+      </a>
+      <!-- 👉 FACEBOOK: PEGÁ ACÁ EL LINK DE TU PÁGINA. Ejemplo: https://www.facebook.com/tuempresa -->
+      <a href="https://www.facebook.com/TU-PAGINA" target="_blank" rel="noopener" aria-label="Facebook">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8.5h2.2V5.2H14c-2.2 0-3.5 1.4-3.5 3.5v2.1H8.3v3.3h2.2V21h3.3v-6.9H16l.4-3.3h-2.6V9.2c0-.5.2-.7.7-.7z" class="solid"/></svg>
+      </a>
+    </nav>
+
+    <!-- ✏️ EDITAR: enlaces legales (o borralos) -->
+    <span><a href="#">Política de privacidad</a> · <a href="#">Aviso legal</a></span>
+  </div>
+</footer>
+<!-- Lector de mapas para dibujar los continentes del globo -->
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

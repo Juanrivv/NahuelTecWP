@@ -1,0 +1,5 @@
+Poné acá tus imágenes con estos nombres:
+hero-1.jpg, hero-2.jpg, hero-3.jpg (portada, 1920x1080)
+servicio-1.jpg a servicio-4.jpg (columnas de servicios, verticales, 900x1400)
+banner-nosotros.jpg (encabezado de sobrenosotros.html, 1920x600)
+nosotros.jpg (sobrenosotros.html, 900x900)
