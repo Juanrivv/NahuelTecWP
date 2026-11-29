@@ -43,18 +43,10 @@ section{padding-block:clamp(3.5rem,8vw,6rem)}
 .bg.is-active{opacity:1;animation:zoom 14s ease-out forwards}
 @keyframes zoom{from{transform:scale(1)}to{transform:scale(1.06)}}
 .hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(rgba(14,14,18,.4),transparent 28%),linear-gradient(90deg,rgba(14,14,18,.7) 0%,rgba(14,14,18,.38) 60%,rgba(14,14,18,.18) 100%)}
-.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.4fr .8fr;gap:clamp(2rem,6vw,5rem);align-items:center}
+.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1fr;gap:clamp(2rem,6vw,5rem);align-items:center}
 .hero h1{font-size:clamp(2.5rem,5.8vw,4.8rem);max-width:14ch;margin-bottom:1.25rem}
-.hero-text>p{font-size:1.2rem;max-width:46ch;color:rgba(255,255,255,.9);margin-bottom:2rem}
-.actions{display:flex;flex-wrap:wrap;gap:.8rem}
-.panel{background:rgba(255,255,255,.12);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.3);border-radius:24px;padding:1.6rem 1.75rem}
-.panel h2{font-size:1.1rem;margin-bottom:.5rem}
-.panel ul{list-style:none;padding:0}
-.panel li{display:flex;justify-content:space-between;gap:1rem;padding:.8rem 0;border-bottom:1px solid rgba(255,255,255,.22)}
-.panel li:last-child{border-bottom:0}
-.panel b{font-weight:500;color:rgba(255,255,255,.8)}
-.panel>a{display:inline-block;margin-top:.6rem;font-weight:600;text-decoration:underline;text-underline-offset:4px}
-.progress{position:absolute;z-index:2;left:max(1.5rem,calc((100% - 1120px)/2));bottom:2rem;display:flex;gap:.5rem}
+.hero-text>p{font-size:1.2rem;max-width:46ch;color:rgba(255,255,255,.9)}
+.progress{position:absolute;z-index:2;left:0;right:0;bottom:2rem;display:flex;justify-content:center;gap:.5rem}
 .progress i{display:block;width:44px;height:4px;border-radius:4px;background:rgba(255,255,255,.35);position:relative;overflow:hidden}
 .progress i::after{content:"";position:absolute;inset:0;background:#fff;transform-origin:left;transform:scaleX(0)}
 .progress i.done::after{transform:scaleX(1)}

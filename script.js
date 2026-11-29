@@ -32,8 +32,7 @@
         el.classList.add('reveal'); el.style.setProperty('--d', (d0 + i * step) + 's'); io.observe(el);
       });
     };
-    reveal('.hero-text > p, .actions', .8, .12);
-    reveal('.panel', .7);
+    reveal('.hero-text > p', .8);
     reveal('.crumbs', .6);
     reveal('.svc-head', 0);
     reveal('.svc', .05, .12);
@@ -50,7 +49,7 @@
   }
 
   // Fondo del hero: las imágenes pasan solas (cambiá SEGUNDOS para ajustar el tiempo)
-  const SEGUNDOS = 6.5;
+  const SEGUNDOS = 4.5;
   const bgs = [...document.querySelectorAll('.hero .bg')], bar = $('#progress');
   if (bgs.length) {
     const reduce = reduceMotion;
