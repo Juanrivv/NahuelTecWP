@@ -1,65 +1,200 @@
-/* ==========================================================================
-   INTRO DE INICIO (animación de carga) — archivo independiente.
-   Basada en la animación del video: el logo se dibuja con una línea, se rellena,
-   aparece el nombre escrito de izquierda a derecha y el panel sube revelando la página.
-   No modifica nada de script.js ni styles.css. Para sacarla: borrá la línea <script src="intro.js"> del index.
-   ========================================================================== */
 (() => {
-  // ✏️ AJUSTES
-  const NOMBRE = 'NahuelTec';      // texto que aparece debajo del logo ('' para no mostrar nada)
-  const FONDO = '#1C1C20';         // color del panel (es el --tinta de tu web)
-  const SALIDA = 3.4;              // segundos hasta que el panel empieza a subir
-  const UNA_VEZ_POR_VISITA = true; // true: no se repite al volver desde otra página del sitio
+  const $ = (s) => document.querySelector(s);
 
-  try { if (UNA_VEZ_POR_VISITA && sessionStorage.getItem('intro-vista') === '1') return; sessionStorage.setItem('intro-vista', '1'); } catch (e) {}
+  // Año del pie de página
+  document.querySelectorAll('.year').forEach((el) => (el.textContent = new Date().getFullYear()));
 
-  const root = document.documentElement;
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const W = 863.3, H = 825.7;
-  const PATHS = ["M749.0 9.0L747.0 10.0L739.7 10.0L738.0 11.0L729.7 11.0L728.0 12.0L705.7 13.0L704.0 14.0L691.7 14.0L690.0 15.0L677.7 15.0L676.0 16.0L657.7 16.0L656.0 17.0L632.7 17.0L631.0 18.0L502.7 18.0L501.0 17.0L450.7 17.0L449.0 18.0L430.7 18.0L429.0 19.0L418.7 20.0L412.0 22.0L407.7 22.0L403.0 24.0L399.7 24.0L384.7 29.0L367.7 36.0L349.0 45.3L330.0 56.3L324.7 60.7L321.0 62.3L318.7 64.7L311.0 69.3L291.0 84.3L287.7 87.7L283.0 90.3L251.7 116.7L250.0 117.3L245.7 121.7L244.0 122.3L239.7 126.7L238.0 127.3L233.7 131.7L188.7 167.7L176.0 176.3L172.7 179.7L168.0 182.3L147.7 197.7L137.0 204.3L134.7 206.7L101.7 228.7L36.0 269.3L15.0 285.3L7.3 293.0L5.0 296.7L4.0 303.0L5.0 304.7L6.0 311.0L11.3 321.7L17.3 330.7L26.7 341.0L29.0 344.7L29.0 356.0L30.0 357.7L30.0 365.0L31.0 366.7L31.0 372.0L32.0 373.7L32.0 378.0L33.0 379.7L33.0 383.0L34.0 384.7L35.0 392.0L42.0 411.0L46.3 419.7L55.3 433.7L64.7 444.0L65.3 445.7L75.0 455.3L95.0 471.3L116.0 485.3L150.0 504.3L167.7 512.7L169.0 512.7L171.7 514.7L174.0 514.3L162.7 492.0L157.7 477.0L157.7 473.7L156.7 472.0L156.7 464.7L155.7 463.0L155.7 449.7L156.7 448.0L156.7 441.7L160.7 428.7L164.0 422.0L167.0 418.0L177.0 409.0L185.7 404.7L188.0 404.7L193.7 402.7L200.0 402.7L201.7 401.7L218.0 401.7L219.7 402.7L226.0 402.7L227.7 403.7L239.0 404.7L240.7 405.7L244.0 405.7L245.7 406.7L252.0 407.7L262.7 411.7L265.0 411.7L280.0 417.7L298.7 427.0L308.7 433.0L324.7 445.0L338.7 459.0L349.7 474.0L358.0 490.7L361.0 501.7L361.0 523.0L360.0 524.7L359.0 535.0L349.0 566.0L341.7 580.7L336.7 588.7L325.7 599.7L316.0 604.0L301.7 604.0L300.0 603.0L296.7 603.0L295.0 602.0L290.7 602.0L285.0 600.0L281.7 600.0L270.0 596.0L266.7 596.0L263.0 594.0L260.7 594.0L245.7 589.0L242.0 587.0L227.7 582.0L201.0 569.7L178.7 557.3L177.0 557.7L181.3 567.7L204.7 608.0L219.3 635.7L250.7 689.0L257.3 701.7L285.3 744.7L288.7 748.0L290.3 751.7L317.3 786.7L328.7 799.0L329.3 800.7L349.7 821.7L352.7 821.3L369.3 803.7L370.0 802.0L373.7 799.3L375.0 797.0L377.7 795.3L387.0 786.0L411.0 767.0L434.0 752.0L450.0 743.0L473.7 731.7L480.0 729.7L487.7 725.7L497.0 722.7L506.7 717.3L519.3 705.7L525.3 696.7L531.7 684.0L533.7 678.0L533.7 675.7L535.7 670.0L535.7 666.7L536.7 665.0L536.7 658.7L537.7 657.0L537.7 652.7L538.7 651.0L538.7 645.7L540.7 640.0L540.7 635.7L543.7 626.0L543.7 622.7L548.7 607.0L549.7 600.7L560.7 568.7L563.7 563.0L569.0 549.0L570.3 547.7L580.0 528.0L594.0 505.0L610.0 483.0L614.3 478.7L624.0 466.0L630.3 459.7L631.0 458.0L665.0 425.0L691.0 404.0L704.7 395.3L707.0 393.0L710.7 391.3L713.0 389.0L743.0 372.0L753.7 367.3L755.0 365.3L747.7 365.0L746.0 366.0L741.7 366.0L737.0 368.0L734.7 368.0L715.7 374.0L695.7 382.0L666.0 396.3L638.0 412.3L617.0 426.3L597.0 442.3L590.7 448.7L589.0 449.3L576.3 462.0L562.3 478.0L544.3 503.0L528.3 530.0L515.0 556.7L497.0 598.7L495.0 606.0L491.0 614.7L483.0 639.0L481.0 642.7L479.0 648.7L479.0 651.0L476.0 657.7L475.0 663.0L470.0 676.0L467.0 678.0L449.7 684.0L446.0 686.0L401.0 701.3L378.3 731.0L375.7 735.7L366.3 747.0L360.7 755.7L357.7 758.0L348.0 751.7L338.7 743.3L337.0 742.7L316.0 721.7L315.3 720.0L309.0 713.7L301.0 703.7L281.0 674.7L272.0 659.7L253.7 624.0L251.0 616.3L255.0 616.7L284.7 631.7L286.0 631.7L297.7 637.7L299.0 637.7L308.7 642.7L329.7 651.7L356.7 660.7L361.0 660.7L363.7 659.3L392.0 622.0L395.3 618.7L398.0 614.0L401.3 610.7L408.0 601.0L412.3 596.7L415.0 592.0L467.0 527.0L471.3 522.7L487.0 503.0L492.3 497.7L493.0 496.0L499.3 489.7L500.0 488.0L528.7 457.7L546.0 441.0L547.7 440.3L560.0 429.0L577.0 416.0L583.7 412.3L589.0 408.0L613.0 394.0L634.7 383.3L636.0 382.0L661.7 370.3L663.0 368.3L654.7 368.0L653.0 369.0L647.7 369.0L646.0 370.0L640.7 370.0L639.0 371.0L628.7 372.0L616.0 376.0L612.7 376.0L608.0 378.0L605.7 378.0L602.0 380.0L591.7 383.0L586.0 386.0L565.7 394.0L544.0 405.3L519.0 421.3L490.7 444.0L459.3 475.0L458.7 476.7L445.3 491.0L429.7 510.7L414.3 528.0L406.7 538.7L402.3 542.3L401.7 540.7L402.7 539.0L402.7 535.7L404.7 529.0L404.7 524.7L405.7 523.0L405.7 517.7L406.7 516.0L406.7 494.7L402.7 482.7L396.3 471.0L382.3 451.0L364.0 429.7L363.3 428.0L355.0 419.7L354.3 418.0L317.7 381.3L316.0 380.7L306.7 371.3L305.0 370.7L286.7 354.3L268.7 341.3L244.0 328.0L226.0 322.0L222.7 322.0L216.0 320.0L211.7 320.0L210.0 319.0L203.7 319.0L202.0 318.0L181.7 318.0L180.0 319.0L166.7 320.0L165.0 321.0L160.7 321.0L159.0 322.0L155.7 322.0L154.0 323.0L146.7 324.0L142.0 326.0L139.7 326.0L136.0 328.0L133.7 328.0L129.7 330.0L129.7 331.7L136.0 331.7L137.7 332.7L150.0 332.7L151.7 333.7L159.0 333.7L164.7 335.7L175.0 336.7L176.7 337.7L184.0 338.7L190.7 341.7L193.0 341.7L209.0 347.7L231.7 360.0L241.0 367.3L245.7 370.0L250.3 375.3L249.7 376.0L246.7 376.0L237.0 373.0L233.7 373.0L232.0 372.0L225.7 372.0L224.0 371.0L218.7 371.0L217.0 370.0L205.7 370.0L204.0 369.0L176.7 369.0L175.0 370.0L167.7 370.0L166.0 371.0L153.7 372.0L152.0 373.0L137.7 376.0L133.0 378.0L130.7 378.0L126.7 380.0L125.0 382.7L123.0 396.0L121.0 401.7L121.0 410.0L120.0 411.7L120.0 425.0L119.0 426.7L119.0 434.0L120.0 435.7L121.0 454.7L119.3 455.3L95.0 437.7L79.0 421.7L70.0 408.7L62.7 394.0L56.7 377.0L56.7 372.7L55.7 371.0L54.7 362.7L53.7 361.0L53.7 344.7L57.0 338.0L63.0 332.0L92.0 316.0L94.7 315.3L106.0 308.0L118.7 301.3L129.0 294.0L132.7 292.3L142.7 284.3L147.0 280.0L147.0 278.7L145.7 278.0L144.0 279.0L140.7 279.0L132.0 282.0L128.7 282.0L115.0 286.0L111.7 286.0L106.0 288.0L102.7 288.0L97.0 290.0L93.7 290.0L89.0 292.0L84.7 292.0L79.0 294.0L74.7 294.0L69.0 296.0L63.7 296.0L57.0 298.0L50.7 298.0L49.0 299.0L32.7 299.0L31.7 296.7L33.0 294.0L41.0 287.0L58.0 276.0L73.7 267.7L80.0 265.7L87.7 261.7L92.0 260.7L100.7 256.7L109.7 253.7L112.0 253.7L121.7 249.7L132.0 247.7L140.7 244.7L144.0 244.7L145.7 243.7L149.0 243.7L150.7 242.7L154.0 242.7L155.7 241.7L159.0 241.7L165.7 239.7L180.0 238.7L181.7 237.7L188.0 237.7L189.7 236.7L200.0 235.7L200.0 234.0L196.0 232.0L182.7 228.0L179.0 226.0L176.7 226.0L172.0 224.0L168.7 224.0L162.7 222.0L160.0 220.3L160.0 219.0L165.0 214.0L189.0 196.0L193.7 193.3L197.0 190.0L200.7 188.3L211.0 180.0L243.7 157.3L250.0 152.0L260.7 145.3L267.0 140.0L270.7 138.3L287.0 126.0L300.7 117.3L319.0 104.0L322.7 102.3L338.0 92.0L359.7 80.7L373.7 75.7L378.0 75.7L379.7 74.7L384.0 74.7L388.0 76.7L388.0 81.0L387.0 82.7L386.0 89.0L381.0 104.0L370.7 124.7L357.7 142.7L338.7 161.7L322.7 172.7L311.0 178.0L293.7 182.0L285.0 185.0L277.7 186.0L273.0 188.0L269.7 188.0L266.0 190.0L256.7 192.0L235.7 199.0L227.0 203.0L222.7 204.0L212.0 209.3L211.3 211.3L217.0 215.3L226.7 220.0L257.0 237.3L273.7 245.7L275.0 245.7L277.7 242.0L278.7 237.7L281.7 231.0L281.7 228.7L286.0 220.0L293.0 212.0L300.0 207.0L306.7 203.7L317.7 199.7L329.3 197.0L330.7 198.0L331.0 200.0L328.0 205.7L327.0 210.0L319.0 229.7L319.0 233.7L320.0 234.0L324.7 230.3L346.3 208.7L347.0 207.0L358.3 195.7L359.0 194.0L368.3 184.7L369.0 183.0L396.3 154.7L397.0 153.0L399.7 151.0L410.3 138.7L418.3 127.7L430.3 107.7L430.7 105.7L438.7 91.0L444.7 76.0L446.7 68.7L448.0 67.0L452.7 65.7L456.0 65.7L457.7 64.7L461.0 64.7L462.7 63.7L467.0 63.7L472.7 61.7L478.0 61.7L479.7 60.7L492.0 59.7L493.7 58.7L499.0 58.7L500.7 57.7L509.0 57.7L510.7 56.7L516.0 56.7L517.7 55.7L526.0 55.7L527.7 54.7L536.0 54.7L537.7 53.7L549.0 53.7L550.7 52.7L561.0 52.7L562.7 51.7L576.0 51.7L577.7 50.7L586.0 50.7L587.7 49.7L600.0 49.7L601.7 48.7L612.0 48.7L613.7 47.7L625.0 47.7L626.7 46.7L642.0 45.7L643.7 44.7L648.0 44.7L649.7 43.7L656.0 43.7L657.7 42.7L668.0 41.7L673.7 39.7L677.0 39.7L682.7 37.7L686.0 37.7L687.7 36.7L694.0 35.7L723.0 25.7L746.7 14.3L751.0 11.0Z", "M459.3 154.7L457.7 155.0L445.3 168.0L440.7 174.7L435.3 180.0L434.7 181.7L419.3 199.0L404.7 217.7L398.3 224.0L392.7 231.7L381.3 244.0L380.7 245.7L366.3 261.0L365.7 262.7L351.3 278.0L350.7 279.7L336.3 295.0L335.7 296.7L328.3 304.0L327.7 305.7L318.3 316.0L315.0 322.7L316.0 328.0L322.3 339.7L339.3 360.7L360.0 382.3L361.7 383.0L380.0 400.3L391.0 408.3L392.7 408.0L391.7 402.7L376.7 364.7L373.7 359.0L366.7 338.0L366.7 333.7L365.7 332.0L366.7 324.7L370.0 318.0L375.0 311.0L390.3 293.7L407.3 271.7L424.3 244.7L432.7 229.0L432.7 227.7L444.7 202.0L446.7 194.7L449.7 189.0L456.7 169.0L456.7 166.7L459.7 158.0Z", "M802.7 165.0L801.3 164.7L772.0 180.0L765.0 182.3L763.0 184.0L748.0 190.0L740.7 192.0L732.0 196.0L729.7 196.0L726.0 198.0L723.7 198.0L707.0 204.0L704.7 204.0L697.0 207.0L687.7 209.0L680.0 212.0L677.7 212.0L659.0 218.0L655.7 218.0L640.0 223.0L637.7 223.0L636.0 224.0L625.7 226.0L621.0 228.0L618.7 228.0L613.0 230.0L609.7 230.0L598.0 234.0L583.7 237.0L576.0 240.0L573.7 240.0L556.0 246.0L553.7 246.0L544.0 250.0L541.7 250.0L538.0 252.0L535.7 252.0L524.0 257.0L516.7 259.0L494.7 268.0L469.0 280.3L450.0 291.3L425.0 309.3L420.7 313.7L419.0 314.3L401.3 332.0L397.0 337.7L397.0 342.0L401.7 349.0L415.0 374.7L415.3 376.7L417.0 378.7L425.0 398.7L425.0 401.0L427.0 404.7L427.0 407.0L431.0 418.7L431.0 422.0L433.0 428.7L433.0 433.0L434.0 434.7L435.0 445.0L436.0 446.7L436.0 460.0L437.0 462.0L438.7 462.0L444.0 455.0L450.3 448.7L451.0 447.0L483.0 415.0L484.7 414.3L497.0 403.0L519.0 386.0L541.0 371.0L554.7 363.3L559.0 360.0L592.7 342.7L594.0 342.7L608.7 335.7L611.0 335.7L624.7 329.7L636.7 325.7L639.0 325.7L652.7 320.7L660.0 319.7L672.7 315.7L677.0 315.7L682.7 313.7L687.0 313.7L692.7 311.7L704.0 310.7L705.7 309.7L712.0 309.7L713.7 308.7L728.0 307.7L729.7 306.7L739.0 306.7L740.7 305.7L752.0 305.7L753.7 304.7L774.0 304.7L775.7 303.7L826.0 303.7L827.7 304.7L840.0 304.7L840.3 303.0L839.0 302.0L817.0 296.0L813.7 296.0L808.0 294.0L803.7 294.0L797.0 292.0L792.7 292.0L791.0 291.0L786.7 291.0L785.0 290.0L771.7 289.0L770.0 288.0L761.7 288.0L760.0 287.0L752.7 287.0L751.0 286.0L736.7 286.0L735.0 285.0L681.7 285.0L680.0 286.0L666.7 286.0L665.0 287.0L659.7 287.0L658.0 288.0L650.7 288.0L649.0 289.0L637.7 290.0L631.0 292.0L625.7 292.0L620.0 294.0L611.7 295.0L610.0 296.0L599.7 298.0L595.0 300.0L584.7 302.0L538.7 318.0L536.0 320.0L529.7 322.0L505.0 334.0L503.7 334.0L497.7 337.7L496.3 337.3L500.0 332.0L516.0 316.0L517.7 315.3L529.0 305.0L561.0 284.0L563.0 283.7L569.7 279.7L571.0 279.7L587.7 271.7L610.0 263.7L613.7 261.7L616.0 261.7L629.7 256.7L643.0 253.7L650.7 250.7L653.0 250.7L667.7 245.7L677.0 243.7L683.7 240.7L695.0 237.7L717.0 228.7L739.7 217.3L766.7 200.3L786.7 184.3L799.3 170.7L802.3 166.7Z", "M859.3 4.3L857.7 4.0L822.0 20.0L807.0 26.0L799.7 28.0L791.0 32.0L751.0 45.0L744.7 46.0L741.0 48.0L734.7 49.0L727.0 52.0L723.7 52.0L711.0 56.0L707.7 56.0L695.0 60.0L691.7 60.0L686.0 62.0L682.7 62.0L681.0 63.0L678.7 63.0L673.0 65.0L669.7 65.0L668.0 66.0L664.7 66.0L663.0 67.0L653.7 68.0L648.0 70.0L643.7 70.0L642.0 71.0L637.7 71.0L636.0 72.0L631.7 72.0L630.0 73.0L625.7 73.0L624.0 74.0L619.7 74.0L618.0 75.0L613.7 75.0L612.0 76.0L606.7 76.0L605.0 77.0L600.7 77.0L599.0 78.0L591.7 78.0L590.0 79.0L578.7 80.0L577.0 81.0L561.7 82.0L560.0 83.0L544.7 84.0L543.0 85.0L537.7 85.0L536.0 86.0L529.7 86.0L528.0 87.0L521.7 87.0L520.0 88.0L516.7 88.0L516.0 90.0L517.0 93.0L523.0 104.7L529.0 124.7L530.0 136.0L531.0 137.7L531.0 148.0L532.0 149.7L532.0 157.0L531.0 158.7L531.0 175.0L530.0 176.7L530.0 183.0L529.0 184.7L529.0 191.0L528.0 192.7L527.0 204.0L525.0 210.7L525.0 215.0L523.0 220.7L523.0 227.0L524.7 227.3L547.3 196.7L571.3 157.7L583.0 135.0L585.7 132.7L601.0 127.7L604.7 125.7L610.0 124.7L623.7 119.7L627.0 119.7L645.7 113.7L649.0 113.7L654.7 111.7L658.0 111.7L662.7 109.7L666.0 109.7L680.7 105.7L685.0 105.7L689.7 103.7L694.0 103.7L700.7 101.7L710.0 100.7L715.7 98.7L720.0 98.7L721.7 97.7L724.0 98.7L723.7 100.7L701.7 128.7L691.3 140.0L690.7 141.7L681.3 151.0L680.7 152.7L652.7 179.7L634.7 194.7L635.0 195.7L639.0 195.7L642.7 193.7L645.0 193.7L648.7 191.7L651.0 191.7L688.0 178.7L711.0 168.7L735.7 155.3L757.7 139.3L777.3 119.7L778.0 118.0L782.3 113.7L785.0 109.0L798.3 92.7L818.0 64.0L825.3 54.7L830.0 47.0L837.3 37.7L842.0 30.0L844.3 27.7L849.0 20.0L854.3 13.7L858.3 7.7Z"];
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  const css = `
-html.intro-lock{overflow:hidden}
-.intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:${FONDO};color:#fff;cursor:pointer;clip-path:inset(0)}
-.intro-box{display:grid;justify-items:center;gap:clamp(1rem,3.2vmin,1.8rem);transition:opacity .35s cubic-bezier(.23,1,.32,1)}
-.intro svg{display:block;width:clamp(150px,36vmin,280px);height:auto;overflow:visible}
-.intro .ln{fill:none;stroke:#fff;stroke-width:4;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;
-  animation:in-draw 1.2s cubic-bezier(.77,0,.175,1) calc(.15s + var(--i)*.18s) forwards,in-ink .5s cubic-bezier(.23,1,.32,1) 1.95s forwards}
-.intro .fl{fill:#F60909;fill-rule:evenodd;opacity:0;animation:in-fill .6s cubic-bezier(.23,1,.32,1) 1.75s forwards}
-.intro-name{font:700 clamp(1.6rem,5.4vmin,2.5rem)/1.2 var(--f-display,"Archivo",system-ui,sans-serif);letter-spacing:-.01em;
-  clip-path:inset(-.2em 100% -.2em 0);animation:in-name .9s cubic-bezier(.23,1,.32,1) 2.1s forwards}
-@keyframes in-draw{to{stroke-dashoffset:0}}
-@keyframes in-ink{to{stroke-opacity:0}}
-@keyframes in-fill{to{opacity:1}}
-@keyframes in-name{to{clip-path:inset(-.2em -.1em -.2em 0)}}
-.intro.out{clip-path:inset(0 0 100% 0);transition:clip-path .9s cubic-bezier(.32,.72,0,1) .12s}
-.intro.out .intro-box{opacity:0}
-/* la página de abajo espera: sus animaciones de entrada arrancan cuando el panel empieza a subir */
-html.intro-on .l,html.intro-on .reveal.in,html.intro-on .bg.is-active,html.intro-on .progress i.on::after{animation-play-state:paused}
-@media (prefers-reduced-motion:reduce){
-  .intro .ln{display:none}
-  .intro .fl,.intro-name{animation:none;opacity:1;clip-path:none}
-  .intro.out{clip-path:none;opacity:0;transition:opacity .4s ease-out}
-}`;
-  const st = document.createElement('style'); st.textContent = css; (document.head || root).appendChild(st);
+  // Header: transparente arriba, vidrio esmerilado al desplazarse
+  const hdr = $('.header');
+  const onScroll = () => hdr.classList.toggle('scrolled', window.scrollY > 24);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
-  const el = document.createElement('div');
-  el.className = 'intro'; el.setAttribute('aria-hidden', 'true');
-  el.innerHTML = `<div class="intro-box"><svg viewBox="0 0 ${W} ${H}" focusable="false">`
-    + `<path class="fl" d="${PATHS.join('')}"/>`
-    + PATHS.map((d, i) => `<path class="ln" pathLength="1" style="--i:${i}" d="${d}"/>`).join('')
-    + `</svg>${NOMBRE ? `<div class="intro-name">${NOMBRE}</div>` : ''}</div>`;
-  root.appendChild(el);
-  root.classList.add('intro-on', 'intro-lock');
+  if (!reduceMotion) {
+    // Títulos con data-split: las letras aparecen una por una al abrir la página
+    document.querySelectorAll('[data-split]').forEach((el) => {
+      const text = el.textContent.trim(); let n = 0;
+      el.setAttribute('aria-label', text); el.textContent = '';
+      text.split(' ').forEach((word, k, arr) => {
+        const w = document.createElement('span'); w.className = 'w'; w.setAttribute('aria-hidden', 'true');
+        [...word].forEach((ch) => { const l = document.createElement('span'); l.className = 'l'; l.textContent = ch; l.style.setProperty('--i', n++); w.appendChild(l); });
+        el.appendChild(w); if (k < arr.length - 1) { el.appendChild(document.createTextNode(' ')); n++; }
+      });
+    });
 
-  let fin = false, t1, t2;
-  const salir = () => {
-    if (fin) return; fin = true; clearTimeout(t1);
-    root.classList.remove('intro-on');            // la página empieza a animarse debajo
-    el.classList.add('out');
-    t2 = setTimeout(() => { el.remove(); st.remove(); root.classList.remove('intro-lock'); }, reduce ? 450 : 1150);
-  };
-  t1 = setTimeout(salir, (reduce ? 1.2 : SALIDA) * 1000);
-  el.addEventListener('pointerdown', salir);
-  addEventListener('keydown', salir, { once: true });
+    // Apartados: aparecen al desplazarte (agregá más selectores a la lista si querés)
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12, rootMargin: '0px 0px -6% 0px' });
+    const reveal = (sel, d0 = 0, step = .12) => {
+      const seen = new Map();
+      document.querySelectorAll(sel).forEach((el) => {
+        const i = seen.get(el.parentElement) || 0; seen.set(el.parentElement, i + 1);
+        el.classList.add('reveal'); el.style.setProperty('--d', (d0 + i * step) + 's'); io.observe(el);
+      });
+    };
+    reveal('.hero-text > p', .8);
+    reveal('.crumbs', .6);
+    reveal('.svc-head', 0);
+    reveal('.svc', .05, .12);
+    reveal('.about .wrap > *', 0, .15);
+    reveal('.pillars article', 0, .12);
+    reveal('.band p', 0);
+    reveal('.distinct h2', 0);
+    reveal('.cols3 article', .05, .12);
+    reveal('.why .wrap > *, .cta .wrap > *', 0, .1);
+    reveal('.contact-grid > *', 0, .15);
+    reveal('.where h2', 0);
+    reveal('.globe', .1);
+    reveal('.footer .wrap', 0);
+  }
+
+  // Fondo del hero: las imágenes pasan solas (cambiá SEGUNDOS para ajustar el tiempo)
+  const SEGUNDOS = 4;
+  const bgs = [...document.querySelectorAll('.hero .bg')], bar = $('#progress');
+  if (bgs.length) {
+    const reduce = reduceMotion;
+    const bars = bgs.map(() => bar.appendChild(document.createElement('i')));
+    bar.style.setProperty('--t', SEGUNDOS + 's');
+    let i = 0, timer;
+    const show = (n) => {
+      i = (n + bgs.length) % bgs.length;
+      bgs.forEach((b, k) => b.classList.toggle('is-active', k === i));
+      bars.forEach((b, k) => { b.className = k < i ? 'done' : ''; });
+      void bar.offsetWidth; bars[i].className = 'on';
+    };
+    show(0);
+    if (!reduce && bgs.length > 1) timer = setInterval(() => show(i + 1), SEGUNDOS * 1000);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) clearInterval(timer); else if (!reduce && bgs.length > 1) { clearInterval(timer); show(i); timer = setInterval(() => show(i + 1), SEGUNDOS * 1000); } });
+  }
+
+  // Mini animación al hacer clic en botones y enlaces (onda que sale desde donde tocaste)
+  if (!reduceMotion) {
+    document.addEventListener('pointerdown', (e) => {
+      const t = e.target.closest('.btn, .btn-contact, .nav a, .social a, .svc');
+      if (!t) return;
+      const r = t.getBoundingClientRect(), size = Math.max(r.width, r.height) * 2.2, d = document.createElement('span');
+      d.className = 'ripple';
+      d.style.cssText = `width:${size}px;height:${size}px;left:${e.clientX - r.left - size / 2}px;top:${e.clientY - r.top - size / 2}px`;
+      t.appendChild(d); setTimeout(() => d.remove(), 650);
+    });
+  }
+
+  // Globo "Dónde estamos"
+  const globe = $('#globe');
+  if (globe) {
+    const LAT = -34.76, LON = -58.21;                // Berazategui, Buenos Aires, Argentina (cambiá estos dos números para otro lugar)
+    const SOURCES = ['data/land-110m.json', 'https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/land-110m.json'];
+    const rad = Math.PI / 180, phi0 = -28 * rad, s0 = Math.sin(phi0), c0 = Math.cos(phi0);
+    const cv = $('#globe-canvas'), ctx = cv.getContext('2d'), pin = $('#pin');
+    let W = 0, R = 0, dpr = 1, lam = LON * rad, land = [];
+
+    const proj = (l, p, l0) => {
+      const sp = Math.sin(p), cp = Math.cos(p), dl = l - l0, cd = Math.cos(dl);
+      return [R * cp * Math.sin(dl), R * (c0 * sp - s0 * cp * cd), s0 * sp + c0 * cp * cd];
+    };
+    let C = {};
+    const css = getComputedStyle(globe), v = (n) => css.getPropertyValue(n).trim();
+    const readColors = () => { C = { a: v('--g-sphere-a'), b: v('--g-sphere-b'), land: v('--g-land'), line: v('--g-line'), glow: v('--g-glow'), limb: v('--g-limb'), halo: v('--g-halo') || .2, limbA: v('--g-limb-a') || .5, ring: v('--g-ring') || .6 }; };
+    function draw() {
+      const c = W / 2;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, W);
+      // resplandor exterior
+      const h = ctx.createRadialGradient(c, c, R * .92, c, c, R * 1.18);
+      h.addColorStop(0, `rgba(${C.glow},${C.halo})`); h.addColorStop(1, `rgba(${C.glow},0)`);
+      ctx.fillStyle = h; ctx.beginPath(); ctx.arc(c, c, R * 1.18, 0, 7); ctx.fill();
+      // esfera
+      const g = ctx.createRadialGradient(c - R * .3, c - R * .35, R * .1, c, c, R);
+      g.addColorStop(0, C.a); g.addColorStop(1, C.b);
+      ctx.beginPath(); ctx.arc(c, c, R, 0, 7); ctx.fillStyle = g; ctx.fill();
+      // cuadrícula
+      ctx.strokeStyle = `rgba(${C.line},.1)`; ctx.lineWidth = 1;
+      const line = (pts) => { ctx.beginPath(); let on = false; for (const [l, p] of pts) { const [x, y, k] = proj(l, p, lam); if (k > 0) { on ? ctx.lineTo(c + x, c - y) : ctx.moveTo(c + x, c - y); on = true; } else on = false; } ctx.stroke(); };
+      for (let lo = -180; lo < 180; lo += 30) line(Array.from({ length: 37 }, (_, i) => [lo * rad, (-90 + i * 5) * rad]));
+      for (let la = -60; la <= 60; la += 30) line(Array.from({ length: 73 }, (_, i) => [(-180 + i * 5) * rad, la * rad]));
+      // continentes
+      if (land.length) {
+        const d = Math.max(2, W / 200); ctx.fillStyle = `rgb(${C.land})`;
+        for (const q of land) {
+          const dl = q[0] - lam, cd = Math.cos(dl), k = s0 * q[1] + c0 * q[2] * cd;
+          if (k <= .02) continue;
+          ctx.globalAlpha = .2 + .8 * k;
+          ctx.beginPath(); ctx.arc(c + R * q[2] * Math.sin(dl), c - R * (c0 * q[1] - s0 * q[2] * cd), d / 2, 0, 7); ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+      }
+      // sombreado del borde y aro
+      const lm = ctx.createRadialGradient(c, c, R * .6, c, c, R);
+      lm.addColorStop(0, `rgba(${C.limb},0)`); lm.addColorStop(1, `rgba(${C.limb},${C.limbA})`);
+      ctx.beginPath(); ctx.arc(c, c, R, 0, 7); ctx.fillStyle = lm; ctx.fill();
+      ctx.strokeStyle = `rgba(${C.glow},${C.ring})`; ctx.lineWidth = 1.5; ctx.stroke();
+      const [px, py] = proj(LON * rad, LAT * rad, lam);
+      pin.style.transform = `translate(${c + px}px,${c - py}px)`;
+    }
+    const resize = () => {
+      const r = globe.getBoundingClientRect(); if (!r.width) return; readColors();
+      W = r.width; dpr = Math.min(devicePixelRatio || 1, 2); cv.width = cv.height = Math.round(W * dpr); R = W * .42; draw();
+    };
+    new ResizeObserver(resize).observe(globe); resize();
+
+    // Continentes: se arman como puntos a partir de un mapa del mundo
+    (async () => {
+      let topo;
+      for (const u of SOURCES) { try { const r = await fetch(u); if (r.ok) { topo = await r.json(); break; } } catch (e) {} }
+      if (!topo || !window.topojson) return;
+      const MW = 720, MH = 360, m = document.createElement('canvas'); m.width = MW; m.height = MH;
+      const mc = m.getContext('2d'), f = topojson.feature(topo, topo.objects.land);
+      mc.beginPath();
+      for (const ft of (f.features || [f])) {
+        const gm = ft.geometry, polys = gm.type === 'Polygon' ? [gm.coordinates] : gm.coordinates;
+        for (const poly of polys) for (const ring of poly) {
+          ring.forEach(([lo, la], i) => { const x = (lo + 180) / 360 * MW, y = (90 - la) / 180 * MH; i ? mc.lineTo(x, y) : mc.moveTo(x, y); });
+          mc.closePath();
+        }
+      }
+      mc.fill('evenodd');
+      const px = mc.getImageData(0, 0, MW, MH).data, step = 2.4;
+      for (let la = -84; la <= 84; la += step) {
+        const cl = Math.cos(la * rad), ls = step / cl;
+        for (let lo = -180; lo < 180; lo += ls) {
+          const x = Math.min(MW - 1, Math.floor((lo + 180) / 360 * MW)), y = Math.min(MH - 1, Math.floor((90 - la) / 180 * MH));
+          if (px[(y * MW + x) * 4 + 3] > 128) land.push([lo * rad, Math.sin(la * rad), cl]);
+        }
+      }
+      draw();
+    })();
+
+    // Giro suave de lado a lado (siempre se ve el pin). Se pausa fuera de pantalla.
+    if (!reduceMotion) {
+      let vis = false;
+      new IntersectionObserver((es) => { vis = es[0].isIntersecting; }).observe(globe);
+      const tick = (t) => { if (vis) { lam = (LON + 24 * Math.sin(t / 3200)) * rad; draw(); } requestAnimationFrame(tick); };
+      requestAnimationFrame(tick);
+    }
+  }
+
+  // Formulario de contacto
+  // Para que las consultas lleguen a tu email: creá un formulario en formspree.io (o similar),
+  // y pegá acá la URL que te dan, por ejemplo 'https://formspree.io/f/abcdwxyz'.
+  // Si lo dejás vacío, el formulario abre el programa de correo del visitante.
+  const ENDPOINT = '';
+  const form = $('#form');
+  if (form) form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const status = $('#form-status'), btn = form.querySelector('button[type=submit]'), mail = $('#mail').getAttribute('href').replace('mailto:', '');
+    const f = new FormData(form);
+    if (!ENDPOINT) {
+      const body = `Nombre: ${f.get('nombre')}\nEmail: ${f.get('email')}\n\n${f.get('mensaje')}`;
+      location.href = `mailto:${mail}?subject=${encodeURIComponent('Consulta desde la web')}&body=${encodeURIComponent(body)}`;
+      return;
+    }
+    f.append('_subject', 'Consulta desde la web');
+    btn.disabled = true; status.textContent = 'Enviando…';
+    try {
+      const r = await fetch(ENDPOINT, { method: 'POST', headers: { Accept: 'application/json' }, body: f });
+      if (!r.ok) throw new Error(r.status);
+      form.reset(); status.textContent = '¡Gracias! Recibimos tu consulta y te respondemos a la brevedad.';
+    } catch (err) {
+      status.textContent = 'No pudimos enviar la consulta. Probá de nuevo o escribinos a ' + mail;
+    } finally { btn.disabled = false; }
+  });
 })();
