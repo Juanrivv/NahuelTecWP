@@ -45,7 +45,6 @@
     reveal('.contact-grid > *', 0, .15);
     reveal('.where h2', 0);
     reveal('.globe', .1);
-    reveal('.footer .wrap', 0);
   }
 
   // Fondo del hero: las imágenes pasan solas (cambiá SEGUNDOS para ajustar el tiempo)
