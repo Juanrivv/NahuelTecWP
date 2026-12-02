@@ -170,12 +170,7 @@
       requestAnimationFrame(tick);
     }
   }
-
-  // Formulario de contacto
-  // Para que las consultas lleguen a tu email: creá un formulario en formspree.io (o similar),
-  // y pegá acá la URL que te dan, por ejemplo 'https://formspree.io/f/abcdwxyz'.
-  // Si lo dejás vacío, el formulario abre el programa de correo del visitante.
-  const ENDPOINT = '';
+  const ENDPOINT = 'https://formspree.io/f/xjywnrza';
   const form = $('#form');
   if (form) form.addEventListener('submit', async (e) => {
     e.preventDefault();
